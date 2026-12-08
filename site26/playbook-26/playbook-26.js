@@ -8,8 +8,8 @@
   var FAB = {"build-a-shareable-joint-opportunity-plan-in-a-few-prompts":{"fab":"suede-brown","team":["partners"]},"get-an-ai-account-brief-with-ecosystem-context-in-minutes":{"fab":"glitter-green","team":["sales","partners","cs"]},"build-a-deck-for-your-partner-qbrs-in-glean":{"fab":"frost-amber","team":["sales","partners"]},"add-an-ecosystem-overview-to-your-gong-ai-account-brief":{"fab":"stone-mauve","team":["sales","partners","revops"]},"find-and-activate-the-right-partner-for-any-deal-using-crossbeam":{"fab":"fluid-navy","team":["sales","partners"]},"score-and-tier-a-target-account-list-using-crossbeam-data":{"fab":"ink-teal","team":["sales","revops"]}}, FABS = ['suede-brown', 'glitter-green', 'frost-amber', 'stone-mauve', 'fluid-navy', 'ink-teal'];
   var TOOLS = [['crossbeam', 'Crossbeam'], ['claude', 'Claude'], ['chat-gpt', 'ChatGPT'], ['glean', 'Glean'], ['gong', 'Gong'], ['salesforce', 'Salesforce'],
     ['hubspot', 'HubSpot'], ['clay', 'Clay'], ['salesloft', 'Salesloft'], ['outreach', 'Outreach'], ['any-ai-tool', 'any AI tool']];
-  var MARK = {crossbeam: ['cb', 34], claude: ['https://cdn.jsdelivr.net/gh/taiesha-crossbeam/crossbeam-web-assets@6f59a74/site26/logos/integrations/claude.svg', 34], 'chat-gpt': ['https://cdn.jsdelivr.net/gh/taiesha-crossbeam/crossbeam-web-assets@6f59a74/site26/playbooks/openai-mark.svg', 32],
-    gong: ['https://cdn.jsdelivr.net/gh/taiesha-crossbeam/crossbeam-web-assets@6f59a74/site26/logos/integrations/gong.svg', 30], glean: ['https://cdn.jsdelivr.net/gh/taiesha-crossbeam/crossbeam-web-assets@6f59a74/site26/logos/integrations/glean.svg', 30]};
+  var MARK = {crossbeam: ['cb', 34], claude: ['https://cdn.jsdelivr.net/gh/taiesha-crossbeam/crossbeam-site26-assets@2eade85/site26/logos/integrations/claude.svg', 34], 'chat-gpt': ['https://cdn.jsdelivr.net/gh/taiesha-crossbeam/crossbeam-site26-assets@2eade85/site26/playbooks/openai-mark.svg', 32],
+    gong: ['https://cdn.jsdelivr.net/gh/taiesha-crossbeam/crossbeam-site26-assets@2eade85/site26/logos/integrations/gong.svg', 30], glean: ['https://cdn.jsdelivr.net/gh/taiesha-crossbeam/crossbeam-site26-assets@2eade85/site26/logos/integrations/glean.svg', 30]};
   var TEAM = {'Sales': ['sales', 'Sales'], 'Partnerships': ['partners', 'Partnerships'], 'RevOps': ['revops', 'RevOps'], 'Customer Success': ['cs', 'Customer success'],
     'Marketing': ['marketing', 'Marketing'], 'Channel': ['channel', 'Channel'], 'Tech partner': ['tech', 'Tech partnerships']};
   var TEAML = {sales: 'Sales', partners: 'Partnerships', revops: 'RevOps', cs: 'Customer success'};
@@ -56,7 +56,7 @@
     var fab = (FAB[s] && FAB[s].fab) || FABS[i % FABS.length], team = (FAB[s] && FAB[s].team) || [];
     var marks = tt.map(function(t){ var m = MARK[t[0]]; if(!m) return '';
       return m[0] === 'cb' ? '<span class="pc__cb" style="height:' + m[1] + 'px">' + CBMARK + '</span>' : '<img src="' + m[0] + '" alt="" style="height:' + m[1] + 'px" loading="lazy">'; }).join('');
-    return '<a class="pc" href="https://www.crossbeam.com/playbooks/' + s + '"><span class="pc__tile" style="--tex:url(&quot;https://cdn.jsdelivr.net/gh/taiesha-crossbeam/crossbeam-web-assets@6f59a74/site26/materials/' + fab + '.jpg&quot;)" aria-hidden="true">' + marks + '</span>'
+    return '<a class="pc" href="https://www.crossbeam.com/playbooks/' + s + '"><span class="pc__tile" style="--tex:url(&quot;https://cdn.jsdelivr.net/gh/taiesha-crossbeam/crossbeam-site26-assets@2eade85/site26/materials/' + fab + '.jpg&quot;)" aria-hidden="true">' + marks + '</span>'
       + '<span class="pc__w">Works with ' + nw(works) + '</span><b class="pc__t">' + nw(esc(r.getAttribute('data-name'))) + '</b><span class="pc__d">' + nw(first($('[data-k="reldesc"]', r))) + '</span>'
       + '<span class="used">' + team.map(function(k){ return '<i>' + TEAML[k] + '</i>'; }).join('') + '</span></a>';
   }).join('');

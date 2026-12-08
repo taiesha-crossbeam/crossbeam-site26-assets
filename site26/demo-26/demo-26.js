@@ -3,7 +3,7 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* logo wall: ported from crossbeam.com's #logo-cycler */
   (function(){
-    var B = 'https://cdn.jsdelivr.net/gh/taiesha-crossbeam/crossbeam-web-assets@e5f11ec/site26/logos/customers/';
+    var B = 'https://cdn.jsdelivr.net/gh/taiesha-crossbeam/crossbeam-site26-assets@2eade85/site26/logos/customers/';
     var pool = [
       {f:'servicenow.svg',a:'ServiceNow'},{f:'mastercard.svg',a:'Mastercard'},{f:'crowdstrike.svg',a:'CrowdStrike'},{f:'shopify.svg',a:'Shopify'},
       {f:'stripe.svg',a:'Stripe',big:1},{f:'adobe.svg',a:'Adobe',bigger:1},{f:'hubspot.svg',a:'HubSpot'},{f:'gong.svg',a:'Gong'},
