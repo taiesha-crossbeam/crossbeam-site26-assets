@@ -1,10 +1,10 @@
 /* wfpage: built from redesign/site/skill-co-sell-copilot.html */
-/* copy the Claude Code install commands and the example asks */
+/* copy the Claude Code install commands */
 (function(){
-  [].forEach.call(document.querySelectorAll('.code__copy,.asks__copy'),function(b){
+  [].forEach.call(document.querySelectorAll('.code__copy'),function(b){
     var label=b.querySelector('span'), t;
     b.addEventListener('click',function(){
-      var txt=b.parentNode.querySelector('code,q').textContent.replace(/\u00a0/g,' ');
+      var txt=b.parentNode.querySelector('code').textContent.replace(/\u00a0/g,' ');
       function done(){label.textContent='Copied';clearTimeout(t);t=setTimeout(function(){label.textContent='Copy';},1600);}
       if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fallback);}else{fallback();}
       function fallback(){var a=document.createElement('textarea');a.value=txt;a.setAttribute('readonly','');a.style.position='absolute';a.style.left='-9999px';document.body.appendChild(a);a.select();try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(a);}
