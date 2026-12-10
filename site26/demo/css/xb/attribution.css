@@ -1,0 +1,254 @@
+/* APP AREA: Attribution (js/xb/attribution.js). Every rule scoped under .xb; colours via Bitts tokens.
+   Values measured with tools/measure.py on the attribution, attr-drawer-empty, attr-partner-dd,
+   attr-drawer-filled and attr-drawer-activity snapshots (Oct 2026) and the app's own CSS
+   (reference/app-css: AttributionPage, AttributionDrawerDeal / Partner / AttributeTab /
+   RecommendationsEmptyState / TimelineTab, BittsCarousel, BittsTable, BittsInput). Prefix: xb-at-. */
+.xb{
+  --bg-warning-accent: #a89222;
+  --text-accent-accent: #dd7a32;
+  --text-danger-accent: #e01939;
+  --text-neutral-text-placeholder: #8c9fb8;
+  --bg-primary-background-weak: #ddecff;
+  --bg-neutral-background-disabled: #dde5f0;
+}
+/* core resets text-wrap on every span/div; let white-space: nowrap inherit inside this area */
+.xb :is(.xb-at, .xb-at-drawer) :where(span,div,b,p,h1,h2,h3,em,i,button,label,strong,a){ text-wrap-mode: inherit; }
+
+/* ---------- page ---------- */
+.xb .xb-at{ position: absolute; left: 216px; top: 0; right: 0; bottom: 0; overflow: hidden; background: var(--bg-white); font-size: 14px; line-height: 21px; white-space: nowrap; }
+.xb .xb-at-scroll{ padding-top: 24px; transition: transform .45s cubic-bezier(.2,.6,.2,1); }
+.xb .xb-at-title{ height: 56px; margin: 0 24px 40px; }
+.xb .xb-at-title h1{ margin: 0 0 4px; font-size: 24px; line-height: 31.2px; font-weight: 600; color: var(--text-neutral-text-strong); }
+.xb .xb-at-title h2{ font-size: 14px; line-height: 21px; font-weight: 400; color: var(--text-neutral-text-weak); }
+.xb .xb-at-bottom{ padding: 0 24px; }
+
+/* Bitts avatar: medium 32 (r8, img 28 r6), small 24 (r4, img 20 r2), x-small 16 (r2, img 12 r1); 1px border + white inset ring */
+.xb .xb-at-av{ flex: none; display: flex; align-items: center; justify-content: center; padding: 1px; border: 1px solid var(--border-neutral-border); background: var(--bg-white); box-shadow: inset 0 0 0 1px var(--bg-white); overflow: hidden; }
+.xb .xb-at-av--md{ width: 32px; height: 32px; border-radius: 8px; }
+.xb .xb-at-av--md img{ width: 28px; height: 28px; border-radius: 6px; }
+.xb .xb-at-av--sm{ width: 24px; height: 24px; border-radius: 4px; }
+.xb .xb-at-av--sm img{ width: 20px; height: 20px; border-radius: 2px; }
+.xb .xb-at-av--xs{ width: 16px; height: 16px; border-radius: 2px; }
+.xb .xb-at-av--xs img{ width: 12px; height: 12px; border-radius: 1px; }
+/* no logo: buildings on the neutral gradient (bitts-avatar--icon) */
+.xb .xb-at-av--org{ background: linear-gradient(var(--bg-neutral-background-disabled) 0%, var(--bg-neutral-background-weak) 100%); color: var(--text-neutral-text-weak); }
+.xb .xb-at-av--org .xi{ width: 12px; height: 12px; }
+.xb .xb-at-av--md.xb-at-av--org .xi{ width: 20px; height: 20px; }
+.xb .xb-at-av--org.is-unavail{ background: var(--bg-info-background-weak); border-color: transparent; }
+/* initials (company without a logo): info colours, 12/18/600 */
+.xb .xb-at-av--ini{ background: var(--bg-info-background-weak); color: var(--text-info-text); font-size: 12px; line-height: 18px; font-weight: 600; }
+/* avatar stack: each avatar overlaps the previous one (small: 14px step, medium: 20px step) */
+.xb .xb-at-stack{ display: inline-flex; align-items: center; }
+.xb .xb-at-stack--sm .xb-at-av + .xb-at-av{ margin-left: -10px; }
+.xb .xb-at-stack--md .xb-at-av + .xb-at-av{ margin-left: -12px; }
+.xb .xb-at-stack__more{ margin-left: 4px; font-size: 14px; line-height: 24px; color: var(--text-neutral-text-weak); }
+
+/* Bitts tag x-small (ant-tag): r16, 2px 10px, 12/16, mr4 */
+.xb .xb-at-tag{ flex: none; display: inline-flex; align-items: center; gap: 2px; height: 20px; margin-right: 4px; padding: 2px 10px; border-radius: 16px; font-size: 12px; line-height: 16px; font-weight: 400; }
+.xb .xb-at-tag .xi{ width: 12px; height: 12px; }
+/* upsell (Sourced, amount pill): bg-linear-to-r from-upsell-background-weak to-upsell-background-weak/20, text-upsell-text-strong.
+   The upsell tokens are not in the Bitts token file: #f3ddff / #240933 measured on the attribution snapshot. */
+.xb .xb-at-tag--upsell{ background: linear-gradient(to right, #f3ddff 0%, rgba(243,221,255,.2) 100%), rgba(0,0,0,.02); color: #240933; }
+.xb .xb-at-tag--info{ background: var(--bg-info-background-weak); color: var(--text-info-text); }
+.xb .xb-at-tag--neutral{ background: var(--bg-neutral-background); color: var(--text-neutral-text); }
+
+/* checkbox (ant-checkbox 16, r4, antd default border #d9d9d9; checked as the app's Bitts checkbox) */
+.xb .xb-at-cb{ position: relative; flex: none; width: 16px; height: 16px; margin-right: 8px; border: 1px solid #d9d9d9; border-radius: 4px; background: var(--bg-white); }
+.xb .xb-at-cb.is-on{ border: 2px solid var(--bg-secondary-background-medium); background: var(--bg-secondary-background-medium); }
+.xb .xb-at-cb.is-on::after{ content: ""; position: absolute; top: 50%; left: 15%; width: 4px; height: 9px; border: 1.8px solid var(--bg-white); border-top: 0; border-left: 0; transform: rotate(45deg) translate(-50%, -50%); transform-origin: 0 0; box-sizing: border-box; }
+
+/* neutral small button (Add Attribution): radial #f1f5f9 -> #dde5f0, r6, 12/24/600 */
+.xb .xb-at-btn-neutral{ display: flex; align-items: center; justify-content: center; width: 100%; height: 32px; padding: 4px 12px; border-radius: 6px; background: radial-gradient(125% 125% at 50.13% 100%, var(--bg-neutral-background-weak) 2.08%, var(--bg-neutral-background-disabled) 80.11%); font-size: 12px; line-height: 24px; font-weight: 600; color: var(--text-neutral-text); }
+
+/* ---------- Recommendations carousel (BittsCarousel) ---------- */
+.xb .xb-at-carousel{ padding-bottom: 16px; }
+.xb .xb-at-carousel__head{ display: flex; justify-content: space-between; height: 44px; margin-bottom: 16px; }
+.xb .xb-at-carousel__head h2{ font-size: 18px; line-height: 23.4px; font-weight: 600; color: var(--text-neutral-text-strong); }
+.xb .xb-at-carousel__head h3{ font-size: 14px; line-height: 21px; font-weight: 400; color: var(--text-neutral-text); }
+.xb .xb-at-pager{ display: flex; align-items: center; }
+.xb .xb-at-pager p{ margin: 0 16px; font-size: 14px; line-height: 21px; color: var(--text-neutral-text); }
+.xb .xb-at-pgbtn{ display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 8px; border-radius: 8px; background: var(--bg-white); box-shadow: inset 0 0 0 1px var(--text-neutral-text-weak); color: var(--text-neutral-text); }
+.xb .xb-at-pgbtn .xi{ width: 16px; height: 16px; }
+.xb .xb-at-pgbtn.is-off{ opacity: .5; }
+.xb .xb-at-cards{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.xb .xb-at-card{ position: relative; min-width: 0; height: 194px; padding: 16px; border: 1px solid var(--border-neutral-border); border-radius: 16px; background: var(--bg-white); box-shadow: 0 2px 3px rgba(13,25,42,.05); }
+.xb .xb-at-dismiss{ position: absolute; top: 16px; right: 16px; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 4px; color: var(--text-neutral-text); }
+.xb .xb-at-dismiss .xi{ width: 12px; height: 12px; }
+.xb .xb-at-card__head{ display: flex; height: 32px; }
+.xb .xb-at-card__head .xb-at-av{ margin-right: 8px; }
+.xb .xb-at-card__amt{ flex: 1; display: flex; align-items: flex-start; }
+.xb .xb-at-card__amt .xb-at-tag{ gap: 0; font-weight: 600; }
+.xb .xb-at-card__body{ margin-top: 16px; }
+.xb .xb-at-card__body h2{ overflow: hidden; text-overflow: ellipsis; font-size: 16px; line-height: 20.8px; height: 21px; font-weight: 600; letter-spacing: -.2px; color: var(--text-black); }
+.xb .xb-at-card__body p{ margin-bottom: 4px; overflow: hidden; text-overflow: ellipsis; font-size: 14px; line-height: 21px; color: var(--text-neutral-text); }
+.xb .xb-at-card__due{ display: flex; align-items: center; height: 18px; margin-bottom: 16px; font-size: 12px; line-height: 18px; color: var(--text-neutral-text-weak); }
+.xb .xb-at-card__due .xi{ width: 12px; height: 12px; margin-right: 4px; }
+
+/* ---------- All Opportunities toolbar ---------- */
+.xb .xb-at-bar{ display: flex; justify-content: space-between; height: 32px; margin: 16px 0; }
+.xb .xb-at-bar__l{ display: flex; align-items: center; }
+.xb .xb-at-bar__l h2{ font-size: 18px; line-height: 23.4px; font-weight: 600; color: var(--text-neutral-text-strong); }
+.xb .xb-at-gear{ display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin-left: 12px; border-radius: 4px; background: radial-gradient(125% 125% at 50.13% 100%, var(--bg-neutral-background-weak) 2.08%, var(--bg-neutral-background-disabled) 80.11%); color: var(--text-neutral-text); }
+.xb .xb-at-gear .xi{ width: 12px; height: 12px; }
+.xb .xb-at-filters{ display: flex; align-items: center; gap: 8px; }
+/* BittsInput small: 250 x 32, 1px #5f738b, r8, 4px 11px, search icon info-accent 14 + 8 */
+.xb .xb-at-search{ display: flex; align-items: center; width: 250px; height: 32px; padding: 4px 11px; border: 1px solid var(--text-neutral-text-weak); border-radius: 8px; background: var(--bg-white); box-shadow: 0 2px 3px rgba(13,25,42,.05); font-size: 14px; line-height: 22px; color: var(--text-neutral-text-placeholder); }
+.xb .xb-at-search .xi{ width: 14px; height: 14px; margin-right: 8px; color: var(--text-info-accent); }
+.xb .xb-at-search.is-filled span{ color: rgba(0,0,0,.88); }
+.xb .xb-at-fbtn{ display: flex; align-items: center; height: 32px; padding: 4px 12px; border-radius: 6px; background: var(--bg-white); box-shadow: inset 0 0 0 1px var(--text-neutral-text-weak); font-size: 12px; line-height: 24px; font-weight: 600; color: var(--text-neutral-text); }
+.xb .xb-at-fbtn .xi{ width: 10px; height: 10px; margin-right: 4px; }
+
+/* ---------- metric tiles ---------- */
+.xb .xb-at-metrics{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
+.xb .xb-at-tile{ min-width: 0; height: 138px; padding: 16px; border: 1px solid var(--border-neutral-border); border-radius: 16px; background: var(--bg-white); box-shadow: 0 2px 3px rgba(13,25,42,.05); }
+.xb .xb-at-tile__top{ display: flex; align-items: center; justify-content: space-between; height: 40px; }
+.xb .xb-at-tile__top h2{ overflow: hidden; text-overflow: ellipsis; font-size: 24px; line-height: 31.2px; font-weight: 600; letter-spacing: -.2px; color: var(--text-neutral-text-strong); }
+.xb .xb-at-trend{ flex-grow: 1; margin-left: 12px; line-height: 16px; color: var(--text-danger-accent); }
+.xb .xb-at-trend .xi{ width: 14px; height: 14px; }
+.xb .xb-at-tile__ic{ flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; }
+.xb .xb-at-tile__ic .xi{ width: 20px; height: 20px; }
+.xb .xb-at-tile__ic--sourced{ color: var(--text-violet-400); }
+.xb .xb-at-tile__ic--influenced{ color: var(--text-info-accent); }
+.xb .xb-at-tile__ic--unattributed{ color: var(--bg-warning-accent); }
+.xb .xb-at-tile__ic--ttc{ color: var(--text-accent-accent); }
+.xb .xb-at-tile__lbl{ display: flex; }
+.xb .xb-at-tile__lbl p{ margin-top: 4px; border-bottom: 1px dashed var(--text-neutral-text); font-size: 14px; line-height: 21px; color: var(--text-neutral-text); }
+.xb .xb-at-tile__lbl p.has-sub{ margin-bottom: 12px; }
+.xb .xb-at-tile__sub{ display: flex; align-items: center; padding: 4px 8px; border-radius: 6px; background: var(--bg-neutral-background-weak); font-size: 12px; line-height: 18px; color: var(--text-neutral-text-weak); }
+.xb .xb-at-tile__sub strong{ font-weight: 700; }
+
+/* ---------- table (BittsTable, ag-grid alpine) ---------- */
+.xb .xb-at-table{ overflow: hidden; border: 1px solid var(--border-neutral-border); border-bottom: 0; border-radius: 16px 16px 0 0; background: var(--bg-white); }
+.xb .xb-at-thead{ display: flex; height: 40px; background: var(--bg-white); }
+.xb .xb-at-th{ display: flex; align-items: center; padding: 0 16px; font-size: 13px; line-height: 24px; font-weight: 700; color: var(--text-neutral-text-strong); }
+.xb .xb-at-th span{ margin-right: 4px; }
+.xb .xb-at-th .xi{ width: 12px; height: 12px; color: var(--text-neutral-text-weak); }
+.xb .xb-at-th.is-sorted{ color: var(--text-secondary-text); }
+.xb .xb-at-th.is-sorted .xi{ color: var(--text-secondary-accent); }
+.xb .xb-at-tr{ display: flex; height: 75px; background: var(--bg-white); }
+.xb .xb-at-tr.is-even{ background: var(--bg-neutral-background-weak); }
+.xb .xb-at-td{ display: flex; align-items: center; min-width: 0; padding: 0 16px; font-size: 14px; line-height: 24px; color: var(--text-neutral-text); }
+/* column widths: the app's 375 / 100 / 246 / 246 / 246 / 249 at 1176px, fitted to the 1016px main area */
+.xb .xb-at-c--acc{ flex: 0 0 330px; }
+.xb .xb-at-c--ptn{ flex: 0 0 100px; }
+.xb .xb-at-c--att{ flex: 0 0 188px; }
+.xb .xb-at-c--amt{ flex: 0 0 124px; }
+.xb .xb-at-c--stg{ flex: 0 0 150px; }
+.xb .xb-at-c--cls{ flex: 1 1 auto; }
+/* amount: 600, #5e1d83 (upsell text, not in the Bitts token file; measured on the attribution snapshot) */
+.xb .xb-at-td.xb-at-c--amt{ font-weight: 600; color: #5e1d83; }
+.xb .xb-at-acct{ display: flex; align-items: center; min-width: 0; padding: 12px 0; }
+.xb .xb-at-acct .xb-at-av{ margin-right: 12px; }
+.xb .xb-at-acct__t{ display: flex; flex-direction: column; min-width: 0; }
+.xb .xb-at-acct__t b{ overflow: hidden; text-overflow: ellipsis; font-size: 16px; line-height: 20.8px; height: 21px; font-weight: 400; letter-spacing: -.2px; color: var(--text-neutral-text-strong); }
+.xb .xb-at-acct__t span{ overflow: hidden; text-overflow: ellipsis; font-size: 14px; line-height: 21px; color: var(--text-neutral-text); }
+.xb .xb-at-stack--sm{ padding: 0; border-radius: 4px; }
+
+/* ---------- drawer (ant-drawer right, 600px, mask #000 45%) ---------- */
+.xb .xb-at-mask{ position: absolute; z-index: 29; inset: 0; background: rgba(0,0,0,.45); }
+.xb .xb-at-drawer{ position: absolute; z-index: 30; top: 0; right: 0; bottom: 0; width: 600px; display: flex; flex-direction: column; overflow: hidden; background: var(--bg-white); box-shadow: -6px 0 16px 0 rgba(0,0,0,.08), -3px 0 6px -4px rgba(0,0,0,.12), -9px 0 28px 8px rgba(0,0,0,.05); font-size: 14px; line-height: 21px; color: var(--text-black); white-space: nowrap; }
+.xb .xb-at-anim{ animation: xb-at-slide .3s cubic-bezier(.2,.6,.2,1); }
+@keyframes xb-at-slide{ from{ transform: translateX(100%); } to{ transform: none; } }
+.xb .xb-at-dhead{ flex: none; display: flex; align-items: center; gap: 8px; height: 72px; padding: 16px; background: var(--bg-white); }
+.xb .xb-at-dhead__n{ flex-grow: 1; min-width: 0; }
+.xb .xb-at-dhead__n a{ font-size: 18px; line-height: 23.4px; letter-spacing: -.2px; color: var(--text-neutral-text-strong); }
+.xb .xb-at-dclose{ display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 8px; color: var(--text-neutral-text); }
+.xb .xb-at-dclose .xi{ width: 16px; height: 16px; }
+/* BittsSimpleTabs full width */
+.xb .xb-at-tabs{ flex: none; display: flex; height: 31px; padding: 0 16px; border-bottom: 2px solid var(--bg-neutral-background-disabled); background: var(--bg-white); }
+.xb .xb-at-tab{ flex: 1; display: flex; align-items: center; justify-content: center; height: 31px; margin-bottom: -2px; padding-bottom: 8px; border-bottom: 2px solid transparent; font-size: 14px; line-height: 21px; color: var(--text-neutral-text-weak); }
+.xb .xb-at-tab .xi{ width: 16px; height: 16px; margin-right: 8px; color: var(--text-neutral-text-placeholder); }
+.xb .xb-at-tab.is-on{ border-bottom-color: var(--text-secondary-accent); color: var(--text-neutral-text-strong); }
+.xb .xb-at-tab.is-on .xi{ color: var(--text-secondary-accent); }
+.xb .xb-at-dbody{ position: relative; flex: 1; min-height: 0; margin-top: 1px; overflow: hidden; }
+
+/* Opportunity tab */
+.xb .xb-at-otab{ display: flex; flex-direction: column; height: 100%; }
+.xb .xb-at-info{ flex: none; padding: 16px; }
+.xb .xb-at-deal{ display: flex; align-items: center; margin-bottom: 16px; padding: 16px; border-radius: 8px; background: #f3ddff; /* upsell-background-weak (no Bitts token) */ }
+.xb .xb-at-deal__ic{ flex: none; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin-right: 8px; border-radius: 50%; background: var(--bg-white); color: var(--text-violet-400); }
+.xb .xb-at-deal__ic .xi{ width: 16px; height: 16px; }
+.xb .xb-at-deal__amt{ font-size: 14px; line-height: 21px; font-weight: 600; color: #240933; /* upsell-text-strong */ }
+.xb .xb-at-deal__lbl{ font-size: 12px; line-height: 18px; color: var(--text-neutral-text-weak); }
+.xb .xb-at-info__lbl{ display: block; height: 18px; font-size: 12px; line-height: 18px; font-weight: 600; color: var(--text-black); }
+.xb .xb-at-info__crm{ display: flex; align-items: center; justify-content: space-between; height: 21px; margin-bottom: 4px; }
+.xb .xb-at-info__crm p{ font-size: 16px; line-height: 20.8px; color: var(--text-neutral-text); }
+.xb .xb-at-link{ display: flex; align-items: center; border-radius: 4px; font-size: 14px; line-height: 21px; color: var(--text-secondary-text); }
+.xb .xb-at-link .xi{ width: 14px; height: 14px; margin-left: 4px; color: var(--text-secondary-accent); }
+.xb .xb-at-info__date{ font-size: 10px; line-height: 15px; color: var(--text-neutral-text-weak); }
+.xb .xb-at-divider{ flex: none; height: 1px; border-top: 1px solid var(--border-neutral-border); }
+.xb .xb-at-pick{ flex: 1; min-height: 0; padding: 16px 16px 0; }
+
+/* Select Partner (BittsMultiselect large): 40px, 1px #5f738b, r8, shadow */
+.xb .xb-at-msel-w{ position: relative; margin-bottom: 16px; }
+.xb .xb-at-msel{ position: relative; display: flex; align-items: center; height: 40px; padding: 1px 24px 1px 11px; border: 1px solid var(--text-neutral-text-weak); border-radius: 8px; background: var(--bg-white); box-shadow: 0 2px 3px rgba(13,25,42,.05); font-size: 16px; line-height: 24px; }
+.xb .xb-at-msel.is-open{ border-color: var(--border-neutral-border-focus); }
+.xb .xb-at-msel.has-chips{ padding-left: 12px; }
+.xb .xb-at-msel__ph{ color: var(--text-neutral-text-placeholder); }
+.xb .xb-at-msel__q{ margin-left: 4px; color: var(--text-neutral-text-strong); }
+.xb .xb-at-msel__chips{ display: flex; align-items: center; min-width: 0; overflow: hidden; }
+.xb .xb-at-msel__clr{ position: absolute; top: 50%; right: 15px; display: flex; align-items: center; justify-content: center; width: 12px; height: 12px; margin-top: -6px; color: var(--text-neutral-text-weak); }
+.xb .xb-at-msel__clr .xi{ width: 12px; height: 12px; }
+.xb .xb-at-chip{ flex: none; display: inline-flex; align-items: center; height: 20px; margin: 4px; padding: 2px 10px; border-radius: 16px; background: var(--bg-neutral-background); font-size: 12px; line-height: 16px; color: var(--text-neutral-text); }
+.xb .xb-at-chip .xb-at-av{ margin-right: 8px; }
+.xb .xb-at-chip > span:not(.xb-at-av){ margin-right: 8px; }
+.xb .xb-at-chip > .xi{ width: 12px; height: 12px; color: var(--text-neutral-text-weak); }
+/* dropdown (bitts-select__dropdownV2): 8px under the select (attr-partner-dd), p4, 1px border, r8; options 36 (mb2), active primary-background-weak */
+.xb .xb-at-dd{ position: absolute; z-index: 5; top: 48px; left: 0; right: 0; padding: 4px; border: 1px solid var(--border-neutral-border); border-radius: 8px; background: var(--bg-white); box-shadow: 0 2px 3px rgba(13,25,42,.05); }
+.xb .xb-at-dd__list{ max-height: 256px; overflow: hidden; display: flex; flex-direction: column; }
+.xb .xb-at-opt{ flex: none; display: flex; align-items: center; height: 36px; margin-bottom: 2px; padding: 5px 12px; border-radius: 4px; font-size: 14px; line-height: 24px; color: var(--text-neutral-text-strong); }
+.xb .xb-at-opt.is-active{ background: var(--bg-primary-background-weak); }
+.xb .xb-at-opt .xb-at-av{ margin-right: 8px; }
+.xb .xb-at-opt__n{ flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.xb .xb-at-opt > .xi{ width: 14px; height: 14px; color: var(--text-secondary-accent); }
+/* single select (Activity Timeline filter): sits under the 175px select, right-aligned */
+.xb .xb-at-dd--tl{ left: auto; right: 0; width: 175px; }
+
+/* "Find the right partner(s)" empty state */
+.xb .xb-at-none{ display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 52px; border: 1px solid var(--border-neutral-border); border-radius: 16px; background: var(--bg-neutral-background-weak); }
+.xb .xb-at-none .xb-at-stack{ margin-bottom: 24px; border-radius: 8px; background: var(--bg-white); }
+.xb .xb-at-none p{ font-size: 14px; line-height: 21px; font-weight: 600; color: var(--text-neutral-text); }
+
+/* partner rows (AttributionDrawerPartner) */
+.xb .xb-at-prow{ display: flex; align-items: center; margin-bottom: 8px; padding: 16px; border-radius: 8px; background: var(--bg-neutral-background-weak); }
+.xb .xb-at-prow > .xb-at-av{ margin-right: 12px; }
+.xb .xb-at-prow__id{ flex-grow: 1; min-width: 0; }
+.xb .xb-at-prow__id p{ margin-right: 8px; overflow: hidden; text-overflow: ellipsis; font-size: 14px; line-height: 21px; font-weight: 600; color: var(--text-neutral-text-strong); }
+.xb .xb-at-prow__id p.is-unavail{ font-style: italic; }
+.xb .xb-at-prow__pop{ display: flex; gap: 4px; font-size: 12px; line-height: 18px; color: var(--text-neutral-text); }
+.xb .xb-at-prow__pop span:first-child{ max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
+/* BittsSegment: neutral-background track r6; tab 4px 8px, 1px border, r6, 14/21/600; active white with #5f738b border */
+.xb .xb-at-seg{ flex: none; display: inline-flex; margin-right: 8px; border-radius: 6px; background: var(--bg-neutral-background); }
+.xb .xb-at-seg__b{ display: flex; align-items: center; height: 31px; padding: 4px 8px; border: 1px solid var(--bg-neutral-background); border-radius: 6px; background: var(--bg-neutral-background); font-size: 14px; line-height: 21px; font-weight: 600; color: var(--text-neutral-text-weak); }
+.xb .xb-at-seg__b span{ margin-right: 4px; }
+.xb .xb-at-seg__b.is-on{ border-color: var(--text-neutral-text-weak); background: var(--bg-white); color: var(--text-neutral-text-strong); }
+.xb .xb-at-seg.is-off, .xb .xb-at-seg.is-off .xb-at-seg__b{ opacity: .5; }
+.xb .xb-at-del{ flex: none; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 4px; color: var(--text-neutral-text); }
+.xb .xb-at-del .xi{ width: 12px; height: 12px; }
+.xb .xb-at-del.is-off{ opacity: .5; background: rgba(0,0,0,.04); }
+
+/* footer + Save (primary large, full width) */
+.xb .xb-at-foot{ flex: none; display: flex; justify-content: flex-end; padding: 16px; border-top: 1px solid var(--border-neutral-border); background: var(--bg-white); }
+.xb .xb-at-save{ display: flex; align-items: center; justify-content: center; width: 100%; height: 38px; padding: 8px 16px; border-radius: 8px; background: radial-gradient(125% 125% at 50.13% 100%, var(--bg-secondary-accent) 2.08%, var(--text-brand-navy) 80.11%); font-size: 16px; line-height: 24px; font-weight: 600; color: var(--text-white); }
+.xb .xb-at-save.is-off{ opacity: .5; }
+
+/* Activity tab (AttributionDrawerTimelineTab + BittsTimeline) */
+.xb .xb-at-atab{ height: 100%; padding-top: 16px; overflow: hidden; }
+.xb .xb-at-atab > header{ display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 24px; }
+.xb .xb-at-atab > header h2{ margin-bottom: 16px; font-size: 14px; line-height: 21px; font-weight: 600; color: var(--text-neutral-text-strong); }
+.xb .xb-at-tlsel-w{ position: relative; }
+.xb .xb-at-tlsel{ position: relative; display: flex; align-items: center; width: 175px; height: 40px; padding: 0 31px 0 11px; border: 1px solid var(--text-neutral-text-weak); border-radius: 8px; background: var(--bg-white); box-shadow: 0 2px 3px rgba(13,25,42,.05); font-size: 16px; line-height: 38px; color: var(--text-neutral-text-strong); }
+.xb .xb-at-tlsel.is-open{ border-color: var(--border-neutral-border-focus); }
+.xb .xb-at-tlsel .xi{ position: absolute; top: 13px; right: 11px; width: 12px; height: 12px; color: var(--text-neutral-text-weak); }
+.xb .xb-at-tl{ padding: 0 24px 24px; }
+.xb .xb-at-tl__d{ display: flex; align-items: center; margin-bottom: -1px; }
+.xb .xb-at-tl__d h2{ padding: 4px 8px; border-radius: 12px; background: var(--bg-neutral-background-weak); font-size: 10px; line-height: 15px; font-weight: 600; color: var(--text-neutral-text); }
+.xb .xb-at-ev{ position: relative; display: flex; margin-left: 8px; padding: 0 0 8px 12px; border-left: 1px solid var(--border-neutral-border); }
+.xb .xb-at-tl__d + .xb-at-ev{ padding-top: 8px; }
+.xb .xb-at-ev p{ font-size: 12px; line-height: 18px; color: var(--text-neutral-text-weak); }
+.xb .xb-at-ev p b{ font-weight: 600; }
+.xb .xb-at-ev p i{ font-style: italic; text-decoration: underline dashed; color: var(--text-black); }
+.xb .xb-at-ev__dot{ position: absolute; top: 7px; left: -2px; width: 4px; height: 4px; border-radius: 50%; background: var(--border-neutral-border); }
+.xb .xb-at-tl__d + .xb-at-ev .xb-at-ev__dot{ top: 15px; }
+.xb .xb-at-tl__end{ display: flex; align-items: center; justify-content: center; margin-top: 8px; font-size: 14px; line-height: 21px; color: var(--text-neutral-text); }
+.xb .xb-at-tl__end .xi{ width: 14px; height: 14px; margin-right: 8px; color: var(--text-info-accent); }
